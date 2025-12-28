@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Admin</h1>
+    <a href="/">Retour boutique</a>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>Connexion</h2>
+      <form id="login">
+        <input name="email" placeholder="Email admin" required />
+        <input name="password" type="password" placeholder="Mot de passe" required />
+        <button type="submit">Se connecter</button>
+        <p id="loginMsg" class="hint"></p>
+      </form>
+
+      <button id="logout" style="display:none; margin-top:10px;">Se déconnecter</button>
+    </section>
+
+    <section class="card">
+      <h2>Nouveau produit</h2>
+      <form id="create">
+        <input name="title" placeholder="Titre" required />
+        <textarea name="description" placeholder="Description" rows="5" required></textarea>
+        <input name="price_eur" type="number" step="0.01" min="0" placeholder="Prix (€)" required />
+        <input name="stock" type="number" step="1" min="0" placeholder="Stock (quantité)" required />
+        <input name="images" type="file" accept="image/*" multiple />
+        <button type="submit">Créer</button>
+        <p id="createMsg" class="hint"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Produits</h2>
+      <div id="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Commandes</h2>
+
+      <input id="orderSearch" placeholder="Rechercher (code, discord, produit)..." />
+      <small class="hint">Filtre instantané dans la liste.</small>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;">
+        <input id="dateFrom" type="date" />
+        <input id="dateTo" type="date" />
+        <button id="applyDateFilter" type="button">Filtrer</button>
+        <button id="clearDateFilter" type="button">Réinitialiser</button>
+      </div>
+
+      <div id="orders"></div>
+    </section>
+
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
